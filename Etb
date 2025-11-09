@@ -1,0 +1,79 @@
+-- Load WindUI
+local WindUI = loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+
+-- Create main window
+local Window = WindUI:CreateWindow({
+    Title = "✨ Lyravoid TAS ✨",
+    Icon = "user",
+    Author = "ETB",
+    Size = UDim2.fromOffset(1000, 500),
+    Theme = "Dark",
+    Resizable = true,
+    Background = "rbxassetid://96368639036805",
+    BackgroundTransparency = 0.25,
+})
+
+-- ✅ Create a tab properly
+local Tab = Window:Tab({
+    Title = "Abilities",
+    Icon = "zap"
+})
+
+------------------------------------------------------
+-- 🌊 TIDAL WAVE BUTTON
+------------------------------------------------------
+Tab:Button({
+    Title = "🌊 Cast Tidal Wave",
+    Description = "Spawn a Tidal Wave in front of you",
+    Icon = "waves",
+    Callback = function()
+        local player = game.Players.LocalPlayer
+        local character = player.Character or player.CharacterAdded:Wait()
+        local root = character:WaitForChild("HumanoidRootPart")
+
+        local distanceInFront = 10
+        local positionInFront = root.Position + (root.CFrame.LookVector * distanceInFront)
+        local cframeInFront = CFrame.new(positionInFront, positionInFront + root.CFrame.LookVector)
+
+        local args = {
+            Vector3.new(positionInFront.X, positionInFront.Y, positionInFront.Z),
+            cframeInFront
+        }
+
+        game:GetService("ReplicatedStorage")
+            :WaitForChild("RemoteEvents")
+            :WaitForChild("Abilities")
+            :WaitForChild("Tidal Wave")
+            :FireServer(unpack(args))
+    end
+})
+
+------------------------------------------------------
+-- 🤖 CLONE BUTTON
+------------------------------------------------------
+Tab:Button({
+    Title = "🤖 Summon Clone",
+    Description = "Spawn a clone in front of you",
+    Icon = "copy",
+    Callback = function()
+        local player = game.Players.LocalPlayer
+        local character = player.Character or player.CharacterAdded:Wait()
+        local root = character:WaitForChild("HumanoidRootPart")
+
+        local distanceInFront = 8
+        local positionInFront = root.Position + (root.CFrame.LookVector * distanceInFront)
+        local cframeInFront = CFrame.new(positionInFront, positionInFront + root.CFrame.LookVector)
+
+        local args = {
+            Vector3.new(positionInFront.X, positionInFront.Y, positionInFront.Z),
+            cframeInFront,
+            30
+        }
+
+        game:GetService("ReplicatedStorage")
+            :WaitForChild("RemoteEvents")
+            :WaitForChild("Abilities")
+            :WaitForChild("Clone")
+            :FireServer(unpack(args))
+    end
+})
